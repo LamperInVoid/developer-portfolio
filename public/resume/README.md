@@ -1,0 +1,1 @@
+Place a privacy-reviewed copy of the original ATS resume at `TN_Magesh_ATS_Resume.pdf`. Review the text, links and metadata before building. The PDF is ignored by Git and must be supplied to the build workspace when deploying from a clean checkout.

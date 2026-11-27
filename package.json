@@ -1,0 +1,43 @@
+{
+  "name": "developer-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/*.test.mts",
+    "dev": "next dev",
+    "build": "node scripts/check-public-assets.mjs && next build && node scripts/complete-export.mjs",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "playwright test",
+    "audit:lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "geist": "1.9.2",
+    "lucide-react": "1.82.0",
+    "motion": "14.14.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "chrome-launcher": "1.2.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "lighthouse": "13.6.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "type": "module"
+}

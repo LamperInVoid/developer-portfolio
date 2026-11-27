@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+public/resume/*.pdf
+playwright-report/
+test-results/
+
+.private/
+public/images/projects/smc.webp
