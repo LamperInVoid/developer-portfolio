@@ -12,6 +12,7 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
   '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
   '.xml': 'application/xml', '.pdf': 'application/pdf', '.webp': 'image/webp',
+  '.mp4': 'video/mp4', '.webm': 'video/webm', '.gif': 'image/gif',
   '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
 };
 
@@ -25,7 +26,20 @@ createServer(async (request, response) => {
     }
     const source = (local && localAssets.get(pathname)) || path;
     const bytes = await readFile(source);
-    response.writeHead(200, { 'Content-Type': types[extname(path)] ?? 'application/octet-stream' });
+    const headers = { 'Content-Type': types[extname(path)] ?? 'application/octet-stream', 'Accept-Ranges': 'bytes' };
+    const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? '');
+    if (range && (range[1] || range[2])) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, bytes.length - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(bytes.length - 1, Number(range[2])) : bytes.length - 1;
+      if (start > end) {
+        response.writeHead(416, { 'Content-Range': `bytes */${bytes.length}` }).end();
+        return;
+      }
+      response.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${bytes.length}`, 'Content-Length': end - start + 1 });
+      response.end(request.method === 'HEAD' ? undefined : bytes.subarray(start, end + 1));
+      return;
+    }
+    response.writeHead(200, { ...headers, 'Content-Length': bytes.length });
     response.end(request.method === 'HEAD' ? undefined : bytes);
   } catch {
     response.writeHead(404, { 'Content-Type': types['.html'] });

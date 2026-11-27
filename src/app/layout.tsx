@@ -4,6 +4,7 @@ import { GeistMono } from 'geist/font/mono';
 import '@fontsource-variable/inter';
 import './style.css';
 import './motion.css';
+import './showcase.css';
 import { ArrowUp } from 'lucide-react';
 import { SiteMotion } from '@/components/site-motion';
 import { Nav } from '@/components/interactions';

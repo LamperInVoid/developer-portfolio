@@ -6,6 +6,8 @@ import { experience, education } from '@/data/experience';
 import { profile } from '@/data/profile';
 import { projects, type Project } from '@/data/projects';
 import { skills } from '@/data/skills';
+import { showcases } from '@/data/showcases';
+import { ProjectMedia } from './project-media';
 import { CopyEmail } from './interactions';
 import { MagneticLabel, MaskedLine, TechnologyMarquee } from './motion-primitives';
 
@@ -25,6 +27,8 @@ export function Diagram({ project }: { project: Project }) {
 }
 
 export function ProjectVisual({ project, full = false }: { project: Project; full?: boolean }) {
+  const showcase = showcases[project.slug];
+  if (showcase) return <ProjectMedia media={showcase} title={project.title} compact={!full} />;
   if (!project.image) return <Diagram project={project} />;
   const { src, alt, width, height, caption } = project.image;
   return <figure className={['project-visual', full && 'full', width < height && 'portrait'].filter(Boolean).join(' ')} data-reveal="visual">
@@ -59,7 +63,7 @@ export function ProjectGrid() {
 export function ExperienceContent() {
   return <div className="timeline">
     <article data-reveal="timeline"><p className="eyebrow">{experience.dates} / {experience.location}</p><div><h3>{experience.company}</h3><p className="role">{experience.role}</p><ul>{experience.details.map((item) => <li key={item}>{item}</li>)}</ul></div></article>
-    <article data-reveal="timeline"><p className="eyebrow">{education.dates} / {education.location}</p><div><h3>{education.school}</h3><p className="role">{education.program}</p><p className="small">Relevant coursework</p><Stack stack={education.coursework} /></div></article>
+    <article data-reveal="timeline"><p className="eyebrow">{education.dates} / {education.location}</p><div><h3>{education.school}</h3><p className="role">{education.program} · CGPA {education.cgpa}</p><p className="small">Relevant coursework</p><Stack stack={education.coursework} /></div></article>
   </div>;
 }
 

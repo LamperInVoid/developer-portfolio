@@ -101,7 +101,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nvidia-quantitative-agent', title: 'NVIDIA Quantitative Signal Discovery Research Companion', category: 'Quantitative research / Data engineering',
-    summary: 'An independent CPU research companion for reproducible synthetic signal benchmarks and chronological holdout evaluation.',
+    summary: 'An independent quantitative research framework for reproducible signal benchmarking, synthetic financial data analysis and chronological out-of-sample evaluation.',
     status: 'Offline CPU acceptance', stack: ['Python', 'NumPy', 'pandas'], achievement: '8 tests passed · two byte-identical benchmark reports',
     commit: '92d07fc', license: 'Apache-2.0 (upstream attribution preserved)', url: approvedUrl(process.env.PORTFOLIO_RESEARCH_REPO, 'github.com') ?? 'https://github.com/LamperInVoid/nvidia-quantitative-agent',
     flow: ['Seeded synthetic close panel', 'Trailing features + forward labels', 'Purged train / holdout split', 'Rank-correlation report'],

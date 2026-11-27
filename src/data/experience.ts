@@ -9,7 +9,8 @@ export const experience = {
 
 export const education = {
   school: 'Bharath Institute of Higher Education and Research',
-  program: 'B.Tech Computer Science and Engineering',
+  program: 'B.Tech Computer Science Engineering',
+  cgpa: '7.5/10',
   dates: '2022–2026', location: 'Chennai, Tamil Nadu',
   coursework: ['Data Structures and Algorithms', 'Object-Oriented Programming', 'Database Management Systems', 'Operating Systems', 'Computer Networks', 'AI/ML Fundamentals'],
 };

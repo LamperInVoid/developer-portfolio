@@ -39,7 +39,7 @@ export default async function CaseStudy({ params }: Props) {
     </nav>}
     <div className="shell case-visual"><ProjectVisual full project={project} /></div>
     <div className="shell case-details">
-      {details.map(([name, body]) => <section key={name} id={name.toLowerCase().replaceAll(" ", "-")} className="detail-row" data-reveal="timeline"><h2>{name}</h2><div><p>{body}</p>{name === 'Architecture' && project.image && <Diagram project={project} />}</div></section>)}
+      {details.map(([name, body]) => <section key={name} id={name.toLowerCase().replaceAll(" ", "-")} className="detail-row" data-reveal="timeline"><h2>{name}</h2><div><p>{body}</p>{name === 'Architecture' && <Diagram project={project} />}</div></section>)}
       <section id="verified-results" className="detail-row" data-reveal="timeline"><h2>Verified results</h2><ul>{project.results.map((result) => <li key={result}>{result}</li>)}</ul></section>
       <section className="detail-row" data-reveal="timeline"><h2>Limitations</h2><p>{project.limitations}</p></section>
       <section className="detail-row" data-reveal="timeline"><h2>Future development</h2><p>{project.future}</p></section>
