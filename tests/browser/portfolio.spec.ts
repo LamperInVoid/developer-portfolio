@@ -74,6 +74,7 @@ test('contact copy and resume behaviors', async ({ page, context }) => {
   if (process.env.PLAYWRIGHT_LOCAL_PREVIEW === 'true') {
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Download resume' }).click()]);
     expect(download.suggestedFilename()).toBe('TN_Magesh_ATS_Resume.pdf');
+    await expect(page.getByRole('status')).toHaveText('Resume download requested.');
   } else {
     await expect(page.getByText('The public PDF is currently unavailable.')).toBeVisible();
   }

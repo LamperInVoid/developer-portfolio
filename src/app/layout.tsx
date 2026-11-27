@@ -3,6 +3,9 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import '@fontsource-variable/inter';
 import './style.css';
+import './motion.css';
+import { ArrowUp } from 'lucide-react';
+import { SiteMotion } from '@/components/site-motion';
 import { Nav } from '@/components/interactions';
 import { Socials } from '@/components/portfolio';
 import { profile } from '@/data/profile';
@@ -14,9 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}><body>
+  return <html id="top" lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}><body>
+    <noscript><style>{'@media (max-width:760px){.header .nav-toggle{display:none}.header #main-nav{position:static;display:flex;padding:0;border:0}.nav-row{flex-wrap:wrap;gap:.75rem;padding-block:.65rem}}'}</style></noscript>
+    <SiteMotion />
     <a className="skip" href="#main">Skip to content</a><Nav />
     <main id="main" tabIndex={-1}>{children}</main>
-    <footer className="footer shell"><span className="mark" aria-hidden="true">TN.</span><span>{profile.name} <span aria-hidden="true">·</span> {profile.location}</span><div className="actions"><Socials /></div></footer>
+    <footer className="footer shell" data-reveal="soft"><span className="mark" aria-hidden="true">TN.</span><span>{profile.name} <span aria-hidden="true">·</span> {profile.location}</span><div className="actions"><Socials /><a className="text-link" href="#top">Back to top <ArrowUp /></a></div></footer>
   </body></html>;
 }

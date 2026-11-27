@@ -32,13 +32,18 @@ export default async function CaseStudy({ params }: Props) {
   return <article>
     <JsonLd value={{ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: project.title, description: project.summary, codeRepository: project.url, author: { '@type': 'Person', name: profile.name }, programmingLanguage: project.stack[0] }} />
     <Intro label={project.category} title={project.title}><p>{project.summary}</p><p className="status">{project.status}</p><Stack stack={project.stack} /></Intro>
+    {project.slug === 'smc-signal-engine' && <nav className="shell case-index" aria-label="Case study sections">
+      <a href="#architecture" className="text-link">Causal architecture</a>
+      <a href="#implementation" className="text-link">Replay and evaluation</a>
+      <a href="#verified-results" className="text-link">Verified results</a>
+    </nav>}
     <div className="shell case-visual"><ProjectVisual full project={project} /></div>
     <div className="shell case-details">
-      {details.map(([name, body]) => <section key={name} className="detail-row"><h2>{name}</h2><div><p>{body}</p>{name === 'Architecture' && project.image && <Diagram project={project} />}</div></section>)}
-      <section className="detail-row"><h2>Verified results</h2><ul>{project.results.map((result) => <li key={result}>{result}</li>)}</ul></section>
-      <section className="detail-row"><h2>Limitations</h2><p>{project.limitations}</p></section>
-      <section className="detail-row"><h2>Future development</h2><p>{project.future}</p></section>
-      <section className="detail-row"><h2>Repository information</h2><dl className="repo-details"><div><dt>Repository</dt><dd><code>{project.slug}</code></dd></div><div><dt>Validated commit</dt><dd><code>{project.commit}</code></dd></div>{project.milestone && <div><dt>Milestone</dt><dd>{project.milestone}</dd></div>}{project.license && <div><dt>License</dt><dd>{project.license}</dd></div>}{project.url && <div><dt>Source</dt><dd><a className="text-link" href={project.url}>GitHub <ArrowUpRight /></a></dd></div>}</dl></section>
+      {details.map(([name, body]) => <section key={name} id={name.toLowerCase().replaceAll(" ", "-")} className="detail-row" data-reveal="timeline"><h2>{name}</h2><div><p>{body}</p>{name === 'Architecture' && project.image && <Diagram project={project} />}</div></section>)}
+      <section id="verified-results" className="detail-row" data-reveal="timeline"><h2>Verified results</h2><ul>{project.results.map((result) => <li key={result}>{result}</li>)}</ul></section>
+      <section className="detail-row" data-reveal="timeline"><h2>Limitations</h2><p>{project.limitations}</p></section>
+      <section className="detail-row" data-reveal="timeline"><h2>Future development</h2><p>{project.future}</p></section>
+      <section className="detail-row" data-reveal="timeline"><h2>Repository information</h2><dl className="repo-details"><div><dt>Repository</dt><dd><code>{project.slug}</code></dd></div><div><dt>Validated commit</dt><dd><code>{project.commit}</code></dd></div>{project.milestone && <div><dt>Milestone</dt><dd>{project.milestone}</dd></div>}{project.license && <div><dt>License</dt><dd>{project.license}</dd></div>}{project.url && <div><dt>Source</dt><dd><a className="text-link" href={project.url}>GitHub <ArrowUpRight /></a></dd></div>}</dl></section>
       <Link href="/projects/" className="text-link back"><ArrowLeft /> All projects</Link>
     </div>
   </article>;

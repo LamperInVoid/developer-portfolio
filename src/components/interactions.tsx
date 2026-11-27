@@ -1,10 +1,10 @@
 'use client';
 
-import { Check, Copy, Menu, X } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { Check, Copy, Download, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, useState } from 'react';
+import { MagneticLabel } from './motion-primitives';
 
 const links = [['About', '/about/'], ['Work', '/projects/'], ['Experience', '/experience/'], ['Resume', '/resume/'], ['Contact', '/contact/']];
 
@@ -16,7 +16,7 @@ export function Nav() {
     <header className="header">
       <div className="shell nav-row">
         <Link href="/" className="mark" aria-label="T N Magesh home" onClick={() => setOpen(false)}>TN.</Link>
-        <button ref={toggle} className="nav-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="main-nav" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <button ref={toggle} className="nav-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="main-nav" aria-expanded={open} onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false); }} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         <nav id="main-nav" aria-label="Main navigation" data-open={open} onKeyDown={(event) => {
           if (event.key === 'Escape' && open) {
             setOpen(false);
@@ -26,17 +26,12 @@ export function Nav() {
           {links.map(([label, href]) => {
             const section = href.slice(0, -1);
             const current = pathname.replace(/\/$/, '') === section;
-            return <Link key={href} href={href} aria-current={current ? 'page' : pathname.startsWith(href) ? 'location' : undefined} className={label === 'Contact' ? 'button' : 'nav-link'} onClick={() => setOpen(false)}>{label}</Link>;
+            return <Link key={href} href={href} aria-current={current ? 'page' : pathname.startsWith(href) ? 'location' : undefined} className={label === 'Contact' ? 'button' : 'nav-link'} data-magnetic={label === 'Contact' ? true : undefined} onClick={() => setOpen(false)}>{label === 'Contact' ? <MagneticLabel>{label}</MagneticLabel> : label}</Link>;
           })}
         </nav>
       </div>
     </header>
   );
-}
-
-export function Entrance({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
-  return <motion.div initial={false} animate={reduced ? undefined : { y: [5, 0], opacity: [0.88, 1] }} transition={{ duration: 0.24 }}>{children}</motion.div>;
 }
 
 export function CopyEmail({ email }: { email: string }) {
@@ -49,5 +44,16 @@ export function CopyEmail({ email }: { email: string }) {
       setState('failed');
     }
   }
-  return <div><button className="button light" onClick={copy} type="button">{state === 'copied' ? <Check /> : <Copy />} Copy email</button><span className="copy-status" role="status">{state === 'copied' ? 'Email copied' : state === 'failed' ? 'Select the address to copy it manually.' : ''}</span></div>;
+  return <div><button className="button light" onClick={copy} type="button" data-copied={state === 'copied'}>{state === 'copied' ? <Check /> : <Copy />} Copy email</button><span className="copy-status" role="status">{state === 'copied' ? 'Email copied' : state === 'failed' ? 'Select the address to copy it manually.' : ''}</span></div>;
+}
+
+export function ResumeDownload({ href, className = 'button' }: { href: string; className?: string }) {
+  const [requested, setRequested] = useState(false);
+
+  return <>
+    <a className={className} href={href} download data-magnetic onClick={() => setRequested(true)}>
+      <MagneticLabel>Download resume <Download /></MagneticLabel>
+    </a>
+    <span className="sr-only" role="status">{requested ? 'Resume download requested.' : ''}</span>
+  </>;
 }
