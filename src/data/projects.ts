@@ -1,3 +1,4 @@
+import { localSmcImage } from './local-assets';
 import { approvedUrl } from './profile';
 
 export interface Project {
@@ -32,6 +33,7 @@ export const projects: Project[] = [
     summary: 'A provider-independent research platform for causal signal detection, historical replay, simulated execution and reproducible evaluation.',
     status: 'Private research project', stack: ['Python', 'SQLite', 'Parquet', 'Canvas'], achievement: '63 tests passed · byte-identical baseline replay',
     commit: 'afd99e5', milestone: 'smc-research-ready-v1',
+    image: localSmcImage,
     flow: ['CSV / Parquet or mock ticks', 'Session-aware completed candles', 'Confirmed ledger + shadow events', 'Paper replay / walk-forward evaluation'],
     problem: 'A research replay can silently change past signals if it reads incomplete bars or future observations. Source-specific ingestion also makes it difficult to reproduce results with another dataset.',
     objectives: 'Keep confirmed signals causal and immutable, plug in replaceable data sources and preserve an auditable offline baseline.',
@@ -84,6 +86,7 @@ export const projects: Project[] = [
     summary: 'A Flutter quotes app with offline preview, account-bound favorites and optional server-side AI quote generation.',
     status: 'Android debug + emulator validated', stack: ['Flutter', 'Dart', 'Firebase', 'Node.js', 'OpenRouter'], achievement: '9 tests passed · Firebase emulator checks passed',
     commit: '23baa86', license: 'MIT', url: approvedUrl(process.env.PORTFOLIO_QUOTES_REPO, 'github.com'),
+    image: { src: '/images/projects/quotes.webp', alt: 'The Daily Quotes offline screen showing a local quote and favorites controls', caption: 'Actual Flutter offline UI · widget-test render at mobile size', width: 390, height: 780 },
     flow: ['Flutter client / offline preview', 'Firebase Auth + callable', 'Firestore cache, quota and favorites', 'Server-side quote provider'],
     problem: 'A quote app needs a useful first run without cloud credentials while protecting saved data and limiting paid provider requests when online.',
     objectives: 'Support a local preview, owner-scoped favorites and authenticated generation with cache reuse and predictable failure handling.',

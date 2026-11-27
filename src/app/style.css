@@ -75,6 +75,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .project-visual img { width: 100%; height: auto; max-height: 740px; object-fit: contain; border-radius: 3px; display: block; }
 .project-visual figcaption { padding: .6rem .2rem 0; }
 .diagram { margin-top: auto; padding: 1.15rem; background: var(--surface); border-top: 1px solid var(--line); }
+.project-card > .diagram { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 13rem; }
 .diagram ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .65rem; list-style: none; padding: 0; }
 .diagram li { display: flex; justify-content: space-between; align-items: center; gap: .4rem; min-height: 52px; background: white; border: 1px solid var(--line); padding: .55rem; font: .76rem/1.5 var(--mono); }
 .timeline article, .detail-row, .about-body { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 1rem 2.5rem; border-top: 1px solid var(--line); padding-block: 1.65rem; }
@@ -145,3 +146,8 @@ svg { width: 1em; height: 1em; flex: none; }
   .page-intro { padding-block: .5rem; }
 
 }
+
+.project-visual.portrait img { max-width: 195px; margin-inline: auto; }
+.project-visual.full.portrait img { max-width: 390px; }
+.project-visual.portrait figcaption { text-align: center; }
+.header nav .button[aria-current] { text-decoration: underline; text-underline-offset: .35em; }

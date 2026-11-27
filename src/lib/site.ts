@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { hasLocalResume } from '@/data/local-assets';
 import { profile } from '@/data/profile';
 
-export const hasResume = existsSync(join(process.cwd(), 'public', profile.resume.slice(1)));
+export const hasResume = hasLocalResume || existsSync(join(process.cwd(), 'public', profile.resume.slice(1)));
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   const canonical = profile.siteUrl ? new URL(path, profile.siteUrl).href : undefined;

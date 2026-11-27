@@ -26,7 +26,7 @@ export function Diagram({ project }: { project: Project }) {
 export function ProjectVisual({ project, full = false }: { project: Project; full?: boolean }) {
   if (!project.image) return <Diagram project={project} />;
   const { src, alt, width, height, caption } = project.image;
-  return <figure className={full ? 'project-visual full' : 'project-visual'}>
+  return <figure className={['project-visual', full && 'full', width < height && 'portrait'].filter(Boolean).join(' ')}>
     <Image src={src} alt={alt} width={width} height={height} loading="lazy" />
     <figcaption className="eyebrow">{caption}</figcaption>
   </figure>;

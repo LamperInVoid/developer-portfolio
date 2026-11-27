@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { existsSync } from 'node:fs';
 
 const routes = [
   '/', '/about/', '/projects/', '/experience/', '/resume/', '/contact/',
@@ -72,7 +71,7 @@ test('contact copy and resume behaviors', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('magesh4214@gmail.com');
   await expect(page.getByRole('link', { name: 'magesh4214@gmail.com' })).toHaveAttribute('href', 'mailto:magesh4214@gmail.com');
   await page.goto('/resume/');
-  if (existsSync('public/resume/TN_Magesh_ATS_Resume.pdf')) {
+  if (process.env.PLAYWRIGHT_LOCAL_PREVIEW === 'true') {
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Download resume' }).click()]);
     expect(download.suggestedFilename()).toBe('TN_Magesh_ATS_Resume.pdf');
   } else {
@@ -86,4 +85,22 @@ test('contact copy and resume behaviors', async ({ page, context }) => {
 test('unknown pages return the custom 404', async ({ page }) => {
   expect((await page.goto('/missing-route/'))?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Page not found.' })).toBeVisible();
+});
+
+test('metadata follows deployment configuration', async ({ page, request }) => {
+  await page.goto('/');
+  const robots = await (await request.get('/robots.txt')).text();
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const domain = process.env.PLAYWRIGHT_LOCAL_PREVIEW === 'true' ? undefined : process.env.PORTFOLIO_URL;
+  if (domain) {
+    const origin = new URL(domain);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL('/', origin).href);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new URL('/social.png', origin).href);
+    for (const route of routes) expect(sitemap).toContain('<loc>' + new URL(route, origin).href + '</loc>');
+    expect(robots).toContain('Allow: /');
+  } else {
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    expect(robots).toContain('Disallow: /');
+    expect(sitemap).not.toContain('<loc>');
+  }
 });

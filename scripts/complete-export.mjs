@@ -27,4 +27,4 @@ async function exposeSegments(directory, route, prefix) {
   }
 }
 
-await visit('out');
+await visit(process.argv[2] ?? 'out');
