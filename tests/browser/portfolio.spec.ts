@@ -78,7 +78,10 @@ test('contact copy and resume behaviors', async ({ page, context }) => {
     await expect(page.getByText('The public PDF is currently unavailable.')).toBeVisible();
   }
   await page.goto('/');
-  if (!process.env.PORTFOLIO_GITHUB) await expect(page.getByRole('link', { name: 'GitHub', exact: true })).toHaveCount(0);
+  const githubProfile = process.env.PORTFOLIO_GITHUB || 'https://github.com/LamperInVoid';
+  const hrefs = await page.getByRole('link', { name: 'GitHub', exact: true }).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(hrefs).toContain(githubProfile);
+  expect(hrefs.some((href) => href?.endsWith('/smc-signal-engine'))).toBe(false);
   if (!process.env.PORTFOLIO_LINKEDIN) await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveCount(0);
 });
 

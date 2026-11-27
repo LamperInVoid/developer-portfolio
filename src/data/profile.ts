@@ -14,7 +14,7 @@ export const profile = {
   intro: "I'm a software developer and former CTO focused on building reliable applications, intelligent systems and quantitative research tools. My work spans desktop software, mobile applications, backend systems and data-driven engineering.",
   description: 'Portfolio of T N Magesh, a software developer focused on desktop applications, mobile development, backend engineering and quantitative research systems.',
   siteUrl: approvedUrl(process.env.PORTFOLIO_URL),
-  github: approvedUrl(process.env.PORTFOLIO_GITHUB, 'github.com'),
+  github: approvedUrl(process.env.PORTFOLIO_GITHUB, 'github.com') ?? 'https://github.com/LamperInVoid',
   linkedin: approvedUrl(process.env.PORTFOLIO_LINKEDIN, 'linkedin.com'),
   available: process.env.PORTFOLIO_AVAILABLE === 'true',
   photo: undefined as { src: string; width: number; height: number } | undefined,
