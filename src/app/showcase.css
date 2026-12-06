@@ -1,20 +1,20 @@
 .showcase-media { min-width: 0; background: var(--surface); align-self: stretch; }
 .project-card > .showcase-media { margin-top: auto; }
 .flagship > .showcase-media { margin-top: 0; display: flex; flex-direction: column; justify-content: center; }
-.showcase-screen { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9; background: #ebebeb; }
+.showcase-screen { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9; background: var(--theme-media); }
 .showcase-screen > img, .showcase-screen > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .showcase-screen > video { opacity: 0; pointer-events: none; transition: opacity 280ms var(--motion-ease); }
 .showcase-screen > video.is-visible { opacity: 1; pointer-events: auto; }
-.showcase-overlay { position: absolute; inset: auto .75rem .7rem; padding: .4rem .65rem; background: #111; color: #fff; font-size: .8rem; width: fit-content; pointer-events: none; }
+.showcase-overlay { position: absolute; inset: auto .75rem .7rem; padding: .4rem .65rem; background: var(--theme-contact); color: var(--theme-contact-text); font-size: .8rem; width: fit-content; pointer-events: none; }
 .showcase-caption { display: flex; gap: .25rem 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: .35rem 1rem; border-top: 1px solid var(--line); }
 .showcase-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
 .showcase-button { cursor: pointer; }
-.showcase-dialog { width: min(790px, 94vw); max-height: 88dvh; margin: auto; overflow: auto; background: white; color: var(--ink); border: 1px solid var(--line); padding: clamp(.75rem, 2.5vw, 1.5rem); }
-.showcase-dialog::backdrop { background: #1117; }
+.showcase-dialog { width: min(790px, 94vw); max-height: 88dvh; margin: auto; overflow: auto; background: var(--theme-elevated); color: var(--ink); border: 1px solid var(--line); padding: clamp(.75rem, 2.5vw, 1.5rem); }
+.showcase-dialog::backdrop { background: var(--theme-backdrop); }
 .showcase-dialog > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: .9rem; }
 .showcase-dialog h3 { font-size: clamp(1.25rem, 3vw, 1.9rem); }
 .showcase-chapters { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.showcase-chapters > li { border: 1px solid var(--line); padding: .6rem 1rem 1rem; background: #fff; }
+.showcase-chapters > li { border: 1px solid var(--line); padding: .6rem 1rem 1rem; background: var(--theme-elevated); }
 .showcase-chapters > li[data-selected=true] { border-top-color: var(--ink); }
 .showcase-chapters p { color: var(--muted); font-size: .85rem; }
 .showcase-chapters button { text-align: left; cursor: pointer; }

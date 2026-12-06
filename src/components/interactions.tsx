@@ -4,6 +4,7 @@ import { Check, Copy, Download, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
+import { ThemeSwitch } from './theme-switch';
 import { MagneticLabel } from './motion-primitives';
 
 const links = [['About', '/about/'], ['Work', '/projects/'], ['Experience', '/experience/'], ['Resume', '/resume/'], ['Contact', '/contact/']];
@@ -29,6 +30,7 @@ export function Nav() {
             return <Link key={href} href={href} aria-current={current ? 'page' : pathname.startsWith(href) ? 'location' : undefined} className={label === 'Contact' ? 'button' : 'nav-link'} data-magnetic={label === 'Contact' ? true : undefined} onClick={() => setOpen(false)}>{label === 'Contact' ? <MagneticLabel>{label}</MagneticLabel> : label}</Link>;
           })}
         </nav>
+        <ThemeSwitch />
       </div>
     </header>
   );

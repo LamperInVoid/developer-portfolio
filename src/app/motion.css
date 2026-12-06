@@ -41,7 +41,7 @@
 }
 .header[data-compact] .mark { transform: scale(.9); }
 .header .mark { transform-origin: left; transition: transform var(--motion-hover) var(--motion-ease); }
-.header[data-compact] { border-color: #d2d2d2; }
+.header[data-compact] { border-color: var(--theme-strong); }
 .image-mask { overflow: clip; padding: 1px; }
 .project-copy > .eyebrow, .diagram li, .image-mask img, .text-link svg, .button svg {
   transition: transform var(--motion-hover) var(--motion-ease);
@@ -96,7 +96,7 @@
     align-content: center;
     justify-items: center;
     gap: 1rem;
-    background: #fff;
+    background: var(--theme-bg);
     pointer-events: none;
     animation: opening-exit 680ms var(--motion-ease) forwards;
   }
@@ -135,7 +135,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .magnetic-label { transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px)); transition: transform var(--motion-hover) var(--motion-ease); }
-    .project-card:hover, .project-card:focus-within { transform: translateY(-3px); border-color: #aaa; box-shadow: 0 10px 24px #1110000a; }
+    .project-card:hover, .project-card:focus-within { transform: translateY(-3px); border-color: var(--theme-hover-border); box-shadow: 0 10px 24px var(--theme-shadow); }
     .project-card:hover .project-copy > .eyebrow { transform: translateX(4px); }
     .project-card:hover .image-mask img { scale: 1.025; }
     .image-mask img { transition: scale var(--motion-hover) var(--motion-ease); }
@@ -150,7 +150,7 @@
       z-index: -1;
       inset: 3rem 0 0;
       pointer-events: none;
-      background-image: radial-gradient(#111 0.65px, transparent 0.9px);
+      background-image: radial-gradient(var(--ink) 0.65px, transparent 0.9px);
       background-size: 15px 15px;
       opacity: .17;
       mask-image: radial-gradient(ellipse 235px 165px at var(--spot-x, 80%) var(--spot-y, 42%), black, transparent 95%);

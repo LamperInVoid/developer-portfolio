@@ -5,6 +5,8 @@ import '@fontsource-variable/inter';
 import './style.css';
 import './motion.css';
 import './showcase.css';
+import './theme.css';
+import { initializeTheme } from '@/lib/theme';
 import { ArrowUp } from 'lucide-react';
 import { SiteMotion } from '@/components/site-motion';
 import { Nav } from '@/components/interactions';
@@ -18,8 +20,10 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html id="top" lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}><body>
-    <noscript><style>{'@media (max-width:760px){.header .nav-toggle{display:none}.header #main-nav{position:static;display:flex;padding:0;border:0}.nav-row{flex-wrap:wrap;gap:.75rem;padding-block:.65rem}}'}</style></noscript>
+  return <html id="top" lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}><head>
+    <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+  </head><body>
+    <noscript><style>{'.theme-control{display:none}@media (max-width:760px){.header .nav-toggle{display:none}.header #main-nav{position:static;display:flex;padding:0;border:0}.nav-row{flex-wrap:wrap;gap:.75rem;padding-block:.65rem}}'}</style></noscript>
     <SiteMotion />
     <a className="skip" href="#main">Skip to content</a><Nav />
     <main id="main" tabIndex={-1}>{children}</main>
