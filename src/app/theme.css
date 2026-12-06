@@ -61,12 +61,12 @@
 .theme-switch {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, 29px);
+  grid-template-columns: repeat(2, 1fr);
   align-items: center;
   justify-items: center;
   width: 68px;
   height: 34px;
-  padding: 0 4px;
+  padding: 0;
   border: 1px solid var(--theme-strong);
   border-radius: 999px;
   color: var(--theme-fg);
@@ -78,16 +78,17 @@
 .theme-switch svg { position: relative; width: 14px; height: 14px; transition: transform 240ms var(--motion-ease), color 180ms; }
 .theme-indicator {
   position: absolute;
-  top: 3px;
-  left: 4px;
+  top: 50%;
+  left: 25%;
   width: 26px;
   height: 26px;
   border-radius: 50%;
   background: var(--theme-primary);
-  transition: transform 260ms var(--motion-ease);
+  translate: -50% -50%;
+  transition: left 260ms var(--motion-ease);
 }
 .theme-sun { color: var(--theme-primary-text); }
-[data-theme="dark"] .theme-indicator { transform: translateX(30px); }
+[data-theme="dark"] .theme-indicator { left: 75%; }
 [data-theme="dark"] .theme-sun { color: var(--theme-muted); transform: rotate(32deg); }
 [data-theme="dark"] .theme-moon { color: var(--theme-primary-text); transform: rotate(-12deg); }
 .theme-tooltip {
