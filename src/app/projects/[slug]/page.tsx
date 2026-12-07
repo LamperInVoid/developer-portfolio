@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Diagram, Intro, JsonLd, ProjectVisual, Stack } from '@/components/portfolio';
 import { projectBySlug, projects } from '@/data/projects';
-import { profile } from '@/data/profile';
-import { pageMetadata } from '@/lib/site';
+import { projectData } from '@/lib/structured-data';
+import { projectMetadata } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const project = projectBySlug((await params).slug);
   if (!project) notFound();
-  return pageMetadata(project.title, project.summary, `/projects/${project.slug}/`);
+  return projectMetadata(project.slug);
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -30,7 +30,7 @@ export default async function CaseStudy({ params }: Props) {
   ];
 
   return <article>
-    <JsonLd value={{ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: project.title, description: project.summary, codeRepository: project.url, author: { '@type': 'Person', name: profile.name }, programmingLanguage: project.stack[0] }} />
+    <JsonLd value={projectData(project)} />
     <Intro label={project.category} title={project.title}><p>{project.summary}</p><p className="status">{project.status}</p><Stack stack={project.stack} /></Intro>
     {project.slug === 'smc-signal-engine' && <nav className="shell case-index" aria-label="Case study sections">
       <a href="#architecture" className="text-link">Causal architecture</a>

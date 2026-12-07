@@ -1,0 +1,11 @@
+# Search and AI discoverability
+
+Lead with accurate, server-rendered project summaries, named technologies, actual tests and explicit limitations. The visible case studies explain the application, problem, architecture, evidence and repository availability without requiring video playback. Keep the fictional SMC workload and independent NVIDIA companion clearly qualified. The profile names T N Magesh, Chennai and the actual Ogrelix tenure and states degree dates without asserting graduation.
+
+Production robots permit ordinary search and retrieval, including Googlebot, Bingbot, OAI-SearchBot and PerplexityBot through the general rule. GPTBot, Google-Extended, ClaudeBot and CCBot are disallowed as a conservative training-related preference. Google-Extended also controls non-Search grounding in certain Google products. Google Search generative grounding has its own Search Console control. Robots directives are voluntary crawler preferences. Keep confidential material off the deployed site. [Google generative AI controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls), [OpenAI crawler documentation](https://platform.openai.com/docs/bots).
+
+The optional llms.txt convention is deferred. The same information is already available in HTML and the standard sitemap. IndexNow is also deferred for this small, infrequently updated portfolio. If release frequency increases, evaluate a submission step for changed URLs. The restricted Google Indexing API is unsuitable for these portfolio pages. [Google AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [Bing IndexNow](https://www.bing.com/webmasters/help/indexnow-0z209wby).
+
+Consider adding the approved canonical homepage to the real GitHub profile README and linking each public repository README to its matching case study. Add the portfolio to genuine professional profiles when available. No other repository was edited. The personal portfolio alone establishes no eligibility for a Google Business Profile. [Google Business Profile eligibility](https://support.google.com/business/answer/13763036).
+
+Monitor branded queries and indexing reports with verified webmaster properties. Inclusion, citations and rankings remain outside the website owner's control.

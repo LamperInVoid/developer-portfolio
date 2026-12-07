@@ -1,10 +1,15 @@
 import type { MetadataRoute } from 'next';
-import { profile } from '@/data/profile';
+import { absolute, indexable } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  return profile.siteUrl
-    ? { rules: { userAgent: '*', allow: '/' }, sitemap: new URL('/sitemap.xml', profile.siteUrl).href }
-    : { rules: { userAgent: '*', disallow: '/' } };
+  if (!indexable) return { rules: { userAgent: '*', disallow: '/' } };
+  return {
+    rules: [
+      { userAgent: '*', allow: '/' },
+      { userAgent: ['GPTBot', 'Google-Extended', 'ClaudeBot', 'CCBot'], disallow: '/' },
+    ],
+    sitemap: absolute('/sitemap.xml'),
+  };
 }

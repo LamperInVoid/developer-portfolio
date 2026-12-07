@@ -1,8 +1,9 @@
+import type { projectSeo } from './seo';
 import { localSmcImage } from './local-assets';
 import { approvedUrl } from './profile';
 
 export interface Project {
-  slug: string;
+  slug: keyof typeof projectSeo;
   title: string;
   category: string;
   summary: string;

@@ -99,7 +99,7 @@ test('metadata follows deployment configuration', async ({ page, request }) => {
   if (domain) {
     const origin = new URL(domain);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL('/', origin).href);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new URL('/social.png', origin).href);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new URL('/social/home.png', origin).href);
     for (const route of routes) expect(sitemap).toContain('<loc>' + new URL(route, origin).href + '</loc>');
     expect(robots).toContain('Allow: /');
   } else {

@@ -4,14 +4,14 @@ import { ContactContent, ExperienceContent, JsonLd, ProjectGrid, ResearchContent
 import { ResumeDownload } from '@/components/interactions';
 import { MagneticLabel, MaskedLine } from '@/components/motion-primitives';
 import { profile, statistics } from '@/data/profile';
+import { profileData } from '@/lib/structured-data';
 import { hasResume, pageMetadata } from '@/lib/site';
 
-const title = `${profile.name} — Software Developer & Former CTO`;
-export const metadata = { ...pageMetadata(title, profile.description, '/'), title: { absolute: title } };
+export const metadata = pageMetadata('/');
 
 export default function Home() {
   return <>
-    <JsonLd value={{ '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: profile.title, description: profile.description, url: profile.siteUrl, homeLocation: { '@type': 'Place', name: profile.location }, sameAs: [profile.github, profile.linkedin].filter(Boolean) }} />
+    <JsonLd value={profileData()} />
     <section className="shell hero">
       <p className="eyebrow hero-label"><span className="hero-square" />Software developer / Chennai, India</p>
       <div className="hero-grid">

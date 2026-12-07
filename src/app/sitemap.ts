@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { projects } from '@/data/projects';
+import { pageSeo, projectSeo } from '@/data/seo';
 import { profile } from '@/data/profile';
+import { indexable } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!profile.siteUrl) return [];
-  return ['/', '/about/', '/projects/', '/experience/', '/resume/', '/contact/', ...projects.map(({ slug }) => `/projects/${slug}/`)]
-    .map((route) => ({ url: new URL(route, profile.siteUrl).href }));
+  if (!indexable || !profile.siteUrl) return [];
+  return [...Object.keys(pageSeo), ...Object.keys(projectSeo).map(slug => `/projects/${slug}/`)]
+    .map(path => ({ url: new URL(path, profile.siteUrl).href }));
 }

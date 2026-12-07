@@ -11,12 +11,18 @@ import { ArrowUp } from 'lucide-react';
 import { SiteMotion } from '@/components/site-motion';
 import { Nav } from '@/components/interactions';
 import { Socials } from '@/components/portfolio';
+import { indexable } from '@/lib/site';
 import { profile } from '@/data/profile';
 
 export const metadata: Metadata = {
   metadataBase: profile.siteUrl ? new URL(profile.siteUrl) : undefined,
   title: { default: `${profile.name} — Software Developer & Former CTO`, template: `%s — ${profile.name}` },
   description: profile.description,
+  robots: indexable ? undefined : { index: false, follow: false },
+  verification: indexable ? {
+    google: process.env.PORTFOLIO_GOOGLE_VERIFICATION?.trim() || undefined,
+    other: process.env.PORTFOLIO_BING_VERIFICATION?.trim() ? { 'msvalidate.01': process.env.PORTFOLIO_BING_VERIFICATION.trim() } : undefined,
+  } : undefined,
 };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
