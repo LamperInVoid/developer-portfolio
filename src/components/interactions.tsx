@@ -7,7 +7,7 @@ import { useRef, useState } from 'react';
 import { ThemeSwitch } from './theme-switch';
 import { MagneticLabel } from './motion-primitives';
 
-const links = [['About', '/about/'], ['Work', '/projects/'], ['Experience', '/experience/'], ['Resume', '/resume/'], ['Contact', '/contact/']];
+const links = [['About', '/about/'], ['Work', '/projects/'], ['Experience', '/experience/'], ['LeetCode', '/leetcode/'], ['Resume', '/resume/'], ['Contact', '/contact/']];
 
 export function Nav() {
   const pathname = usePathname();

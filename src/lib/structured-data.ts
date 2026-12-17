@@ -1,3 +1,4 @@
+import { leetcodeProfileUrl } from '@/data/leetcode';
 import { profile } from '@/data/profile';
 import type { Project } from '@/data/projects';
 import { absolute } from './site';
@@ -15,7 +16,7 @@ export function profileData() {
         '@type': 'Person', '@id': personId(), name: profile.name, url, jobTitle: profile.title,
         description: profile.intro,
         homeLocation: { '@type': 'Place', name: profile.location },
-        sameAs: [profile.github, profile.linkedin].filter(Boolean),
+        sameAs: [profile.github, profile.linkedin, leetcodeProfileUrl].filter(Boolean),
         knowsAbout: ['Software development', 'Python', 'C#', 'Flutter', 'Backend engineering', 'Quantitative research'],
       } },
     ],

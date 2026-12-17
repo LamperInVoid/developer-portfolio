@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { ContactContent, ExperienceContent, JsonLd, ProjectGrid, ResearchContent, SkillsContent, Socials } from '@/components/portfolio';
+import { LeetCodeDashboard } from '@/components/leetcode';
 import { ResumeDownload } from '@/components/interactions';
 import { MagneticLabel, MaskedLine } from '@/components/motion-primitives';
 import { profile, statistics } from '@/data/profile';
@@ -30,6 +31,7 @@ export default function Home() {
     <section className="shell section"><div className="section-heading" data-reveal="heading"><div><p className="eyebrow">Background</p><h2>Experience & education.</h2></div><Link className="text-link" href="/experience/">View experience <ArrowUpRight /></Link></div><ExperienceContent /></section>
     <section className="shell section"><div className="section-heading" data-reveal="heading"><h2>Technical skills.</h2></div><SkillsContent /></section>
     <section className="shell section"><div className="section-heading" data-reveal="heading"><h2>Academic research.</h2></div><ResearchContent /></section>
+    <section className="shell section"><LeetCodeDashboard /></section>
     <ContactContent />
   </>;
 }

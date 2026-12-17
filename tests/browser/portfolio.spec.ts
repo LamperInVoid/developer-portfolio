@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const routes = [
+  '/leetcode/',
   '/', '/about/', '/projects/', '/experience/', '/resume/', '/contact/',
   '/projects/smc-signal-engine/', '/projects/spotlight-windows/', '/projects/opening-range-scanner/',
   '/projects/daily-quotes-ai/', '/projects/nvidia-quantitative-agent/',
@@ -106,5 +107,35 @@ test('metadata follows deployment configuration', async ({ page, request }) => {
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
     expect(robots).toContain('Disallow: /');
     expect(sitemap).not.toContain('<loc>');
+  }
+});
+
+test('LeetCode dashboard keeps its empty state honest and renders snapshot activity when configured', async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/leetcode/');
+  await expect(page.getByRole('heading', { name: 'Problem Solving.' })).toBeVisible();
+  const username = process.env.LEETCODE_USERNAME ?? 'invoid4214';
+  await expect(page.getByRole('link', { name: '@' + username })).toHaveAttribute('href', 'https://leetcode.com/u/' + username + '/');
+  const snapshot = process.env.LEETCODE_SNAPSHOT_JSON;
+  if (snapshot) {
+    await expect(page.getByText('Manual snapshot', { exact: false })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Scrollable submission calendar' })).toBeVisible();
+    const activityDay = page.locator('.lc-day[data-intensity]').first();
+    await activityDay.focus();
+    await expect(activityDay.getByRole('tooltip')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Milestones' })).toBeVisible();
+    await page.getByRole('switch', { name: 'Dark mode' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
+    await page.getByRole('switch', { name: 'Dark mode' }).click();
+  } else {
+    await expect(page.getByText('LeetCode statistics are currently unavailable.')).toBeVisible();
+    await expect(page.locator('.lc-total')).toHaveCount(0);
+  }
+  await page.mouse.move(0, 100);
+  await page.locator(':focus').evaluateAll((nodes) => nodes.forEach((node) => (node as HTMLElement).blur()));
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.screenshot({ path: testInfo.outputPath(`leetcode-${width}.png`), fullPage: true, animations: 'disabled' });
   }
 });

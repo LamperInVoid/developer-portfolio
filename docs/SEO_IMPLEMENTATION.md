@@ -6,7 +6,7 @@ The homepage graph describes a WebSite and ProfilePage with a Person main entity
 
 ## Canonical host and robots
 
-The desired endpoints are https://tnmagesh.dev/sitemap.xml and https://tnmagesh.dev/robots.txt. Set PORTFOLIO_URL to the desired HTTPS origin at production build time. Build-time tests use the requested bare host. Vercel preview builds get noindex, nofollow and an empty sitemap even when the canonical origin is supplied. Unconfigured builds also block indexing. Production emits canonical page and social URLs and a sitemap containing exactly the 11 indexable pages. Dates are omitted because accurate route-level change dates are unavailable.
+The desired endpoints are https://tnmagesh.dev/sitemap.xml and https://tnmagesh.dev/robots.txt. Set PORTFOLIO_URL to the desired HTTPS origin at production build time. Build-time tests use the requested bare host. Vercel preview builds get noindex, nofollow and an empty sitemap even when the canonical origin is supplied. Unconfigured builds also block indexing. Production emits canonical page and social URLs and a sitemap containing exactly the 12 indexable pages. Dates are omitted because accurate route-level change dates are unavailable.
 
 The live apex currently redirects to www. Before publishing with apex canonicals, approve reversing that redirect so apex serves 200 and www redirects permanently to it. Consider redirecting the older Vercel alias as part of that approved change. If retaining the current redirect, build using https://www.tnmagesh.dev instead. Align redirects, canonical tags, sitemap and Search Console submissions. Keep the production indexability setting separate from preview.
 

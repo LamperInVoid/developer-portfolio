@@ -151,3 +151,56 @@ svg { width: 1em; height: 1em; flex: none; }
 .project-visual.full.portrait img { max-width: 390px; }
 .project-visual.portrait figcaption { text-align: center; }
 .header nav .button[aria-current] { text-decoration: underline; text-underline-offset: .35em; }
+
+.lc-dashboard { display: grid; gap: 1.2rem; min-width: 0; }
+.lc-dashboard > .section-heading { margin-bottom: 0; }
+.lc-dashboard > p { max-width: 65ch; }
+.lc-dashboard .text-link { width: fit-content; }
+.lc-label { display: flex; align-items: center; gap: .5rem; }
+.lc-label svg { width: 1rem; height: 1rem; }
+.lc-overview, .lc-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
+.lc-panel { min-width: 0; border: 1px solid var(--line); background: var(--theme-elevated); padding: clamp(1rem, 3vw, 1.6rem); border-radius: 4px; }
+.lc-panel h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.lc-total { display: flex; align-items: center; gap: 1rem; }
+.lc-total strong, .lc-metrics dd { font-size: clamp(1.5rem, 4vw, 2.25rem); font-variant-numeric: tabular-nums; }
+.lc-ring { width: 4.5rem; height: 4.5rem; flex: none; transform: rotate(-90deg); fill: none; stroke-width: 2.5; }
+.lc-ring circle:first-child { stroke: var(--line); }
+.lc-ring circle:last-child { stroke: currentColor; }
+.lc-difficulty { display: grid; grid-template-columns: 1fr auto; gap: .25rem .5rem; margin-bottom: .6rem; }
+.lc-difficulty > span:first-child { text-transform: capitalize; }
+.lc-difficulty progress { grid-column: 1 / -1; width: 100%; height: .55rem; appearance: none; border: 0; border-radius: 3px; overflow: hidden; background: var(--surface); }
+.lc-difficulty[data-level="easy"] progress { --lc-fill: #5b947a; }
+.lc-difficulty[data-level="medium"] progress { --lc-fill: #b48237; }
+.lc-difficulty[data-level="hard"] progress { --lc-fill: #b76367; }
+.lc-difficulty progress::-webkit-progress-bar { background: var(--surface); }
+.lc-difficulty progress::-webkit-progress-value { background: var(--lc-fill); }
+.lc-difficulty progress::-moz-progress-bar { background: var(--lc-fill); }
+.lc-day:not([data-intensity]) { background: transparent; border-style: dashed; }
+.lc-note, .lc-legend { color: var(--muted); font-size: .85rem; }
+.lc-scroll { max-width: 100%; overflow: auto; padding: .75rem .25rem; }
+.lc-calendar { display: flex; width: max-content; gap: 3px; }
+.lc-week { display: grid; grid-template-rows: 1rem repeat(7, 11px); gap: 3px; width: 11px; }
+.lc-month { color: var(--muted); font-size: .7rem; white-space: nowrap; }
+.lc-day, .lc-legend span { width: 11px; height: 11px; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
+.lc-dashboard [data-intensity="1"] { background: #a5c2ad; }
+.lc-dashboard [data-intensity="2"] { background: #76a78a; }
+.lc-dashboard [data-intensity="3"] { background: #4f876c; }
+.lc-dashboard [data-intensity="4"] { background: #2d664d; }
+.lc-day { position: relative; }
+.lc-day [role="tooltip"] { display: none; position: absolute; background: var(--theme-elevated); border: 1px solid var(--line); padding: .25rem; font-size: .75rem; white-space: nowrap; z-index: 1; }
+.lc-week:nth-last-child(-n+12) [role="tooltip"] { right: 0; }
+.lc-day:is(:hover, :focus) [role="tooltip"] { display: block; }
+.lc-legend { display: flex; align-items: center; gap: .25rem; }
+.lc-list { padding: 0; list-style: none; }
+.lc-list li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lc-overview.motion-entered .lc-ring circle:last-child { animation: lc-draw .7s ease-out both; }
+  .lc-overview.motion-entered .lc-difficulty progress { transform-origin: left; animation: lc-grow .45s ease-out both; }
+  .lc-overview.motion-entered .lc-difficulty:nth-child(2) progress { animation-delay: .07s; }
+  .lc-overview.motion-entered .lc-difficulty:nth-child(3) progress { animation-delay: .14s; }
+  .lc-calendar.motion-entered { animation: lc-fade .35s ease-out both; }
+}
+@keyframes lc-draw { from { stroke-dasharray: 0 100; } }
+@keyframes lc-grow { from { transform: scaleX(0); } }
+@keyframes lc-fade { from { opacity: .5; } }
